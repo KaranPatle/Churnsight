@@ -106,14 +106,13 @@ with st.sidebar:
 
 # ── Route to page ─────────────────────────────────────────────────────────────
 page = st.session_state.page
-
 if page == "🏠  Overview":
-    exec(open("pages/1_Overview.py").read())
+    exec(open("pages/1_Overview.py", encoding="utf-8").read())
 elif page == "🔍  Predict Customer":
-    exec(open("pages/2_Predict.py").read())
+    exec(open("pages/2_Predict.py", encoding="utf-8").read())
 elif page == "📂  Batch Predict":
-    exec(open("pages/3_Batch.py").read())
+    exec(open("pages/3_Batch.py", encoding="utf-8").read())
 elif page == "📊  Model Performance":
-    exec(open("pages/4_Model.py").read())
+    exec(open("pages/4_Model.py", encoding="utf-8").read())
 elif page == "💰  Business Impact":
-    exec(open("pages/5_Impact.py").read())
+    exec(open("pages/5_Impact.py", encoding="utf-8").read())

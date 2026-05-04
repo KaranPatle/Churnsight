@@ -39,7 +39,7 @@ with st.expander("📋 Required CSV columns", expanded=False):
 
 section("Upload customer data")
 
-sample_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), "data", "sample_customers.csv")
+sample_path = os.path.join(os.path.dirname(os.path.abspath("app.py")), "data", "sample_customers.csv")
 with open(sample_path, "rb") as f:
     st.download_button(
         "⬇️ Download sample CSV (50 customers)",
@@ -118,8 +118,8 @@ def highlight_prob(val):
 
 styled = (
     df_display.style
-    .applymap(highlight_risk, subset=["risk_segment"])
-    .applymap(highlight_prob, subset=["churn_probability"])
+    .map(highlight_risk, subset=["risk_segment"])
+    .map(highlight_prob, subset=["churn_probability"])
     .format({"churn_probability": "{:.1f}%"})
 )
 
